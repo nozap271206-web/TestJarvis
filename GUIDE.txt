@@ -1,0 +1,462 @@
+====================================================
+         JARVIS TRADING CLI — GUIDE COMPLET
+====================================================
+
+LANCEMENT
+---------
+  cd E:/Jarvis
+  .venv\Scripts\activate
+  python jarvis.py
+
+
+====================================================
+  1. DONNÉES DE MARCHÉ
+====================================================
+
+  quote AAPL
+  quote AAPL MSFT NVDA BTC-USD
+      → Prix actuel, variation $/%/volume, range 52 semaines
+      → Fonctionne sur actions, ETF, crypto (ex: BTC-USD)
+
+  info AAPL
+      → Fiche complète : secteur, P/E, EPS, dividende,
+        beta, market cap, nombre d'employés, description
+
+  history AAPL 1y
+  history BTC-USD 3mo
+      → Historique OHLCV (Open/High/Low/Close/Volume)
+      → Périodes : 1d  5d  1mo  3mo  6mo  1y  2y  5y
+
+
+====================================================
+  2. ANALYSE TECHNIQUE
+====================================================
+
+  analyze AAPL
+  analyze TSLA 2y
+      → Analyse complète avec :
+          RSI (14)        — survendu < 30, suracheté > 70
+          MACD (12/26/9)  — valeur, signal, histogramme
+          EMA 20/50/200   — tendance court/moyen/long terme
+          Bollinger (20)  — bandes + BB%B (position dans les bandes)
+          ATR (14)        — volatilité absolue + % du prix
+          Stochastique    — K et D, zones extrêmes
+      → Score global calculé sur tous les indicateurs
+      → Signal final : STRONG BUY / BUY / NEUTRAL / SELL / STRONG SELL
+
+  signal AAPL
+  signal AAPL MSFT NVDA META GOOGL
+      → Signal rapide pour un ou plusieurs actifs en une ligne
+      → RSI, MACD bull/bear, position vs EMA200, score
+
+  compare AAPL MSFT
+  compare BTC-USD ETH-USD 6mo
+      → Comparaison côte-à-côte : prix, rendement, signal,
+        score, RSI, volatilité ATR
+
+
+COMMENT LIRE LE SIGNAL
+----------------------
+  Score +1 par facteur haussier, -1 par facteur baissier :
+    RSI < 30       → +2   (fortement survendu)
+    RSI < 45       → +1   (zone basse)
+    RSI > 70       → -2   (fortement suracheté)
+    MACD > Signal  → +1   (momentum haussier)
+    Prix > EMA50   → +1   (tendance MT haussière)
+    Prix > EMA200  → +1   (bull market LT)
+    BB%B < 0.2     → +1   (proche bande basse, rebond potentiel)
+    Stoch K < 20   → +1   (survendu)
+
+  Score  >= 4  : STRONG BUY
+  Score  >= 2  : BUY
+  Score  0     : NEUTRAL
+  Score  <= -2 : SELL
+  Score  <= -4 : STRONG SELL
+
+
+====================================================
+  3. SCREENER
+====================================================
+
+  screen oversold
+      → Tous les actifs de la watchlist avec RSI < 30
+        Idéal pour trouver des points d'entrée potentiels
+
+  screen overbought
+      → RSI > 70 — actifs en zone de retournement possible
+
+  screen trending
+      → Prix > EMA200 — actifs en tendance haussière LT
+        Filtre classique pour rester dans le sens du marché
+
+  screen macd
+      → MACD vient de croiser au-dessus du signal (crossover)
+        Signal de momentum haussier récent
+
+  screen breakdown
+      → Prix < EMA50 ET RSI < 45 — actifs en rupture baissière
+        Utile pour identifier des shorts potentiels
+
+  screen all
+      → Tableau complet de toute la watchlist avec métriques
+
+  watchlist
+      → Voir la watchlist actuelle (33 actifs par défaut)
+
+  watchlist add SHOP COIN
+      → Ajouter des actifs au screener
+
+  watchlist remove BRK-B
+      → Retirer un actif
+
+  watchlist reset
+      → Remettre la watchlist par défaut
+
+
+WATCHLIST PAR DÉFAUT
+--------------------
+  Actions  : AAPL MSFT GOOGL AMZN NVDA META TSLA BRK-B
+             JPM V UNH XOM JNJ WMT PG MA CVX HD
+             MRK ABBV LLY KO PEP COST AVGO
+  ETF      : SPY QQQ IWM GLD TLT
+  Crypto   : BTC-USD ETH-USD SOL-USD
+
+
+====================================================
+  4. PORTFOLIO
+====================================================
+
+  add AAPL 10 150.50
+      → Ajouter 10 actions AAPL achetées à 150.50$
+      → Si position existante : calcule le PRU pondéré automatiquement
+
+  add NVDA 5 420.00
+  add BTC-USD 0.5 35000
+
+  portfolio
+      → Vue d'ensemble : prix actuel, valeur, P&L en $ et %
+        + sparkline 1 mois pour visualiser la tendance
+
+  pnl
+      → P&L détaillé par position + exposition sectorielle
+        (ex: Tech 45%, Finance 20%, Energie 15%...)
+
+  remove AAPL
+      → Supprimer une position du portfolio
+
+
+====================================================
+  5. BACKTESTING
+====================================================
+
+  backtest AAPL 2y
+      → Teste les 3 stratégies sur 2 ans de données AAPL
+
+  backtest SPY 5y ema
+      → Stratégie EMA Cross uniquement sur 5 ans
+
+  backtest BTC-USD 1y rsi
+      → Stratégie RSI sur Bitcoin
+
+  strategies
+      → Liste et description des stratégies disponibles
+
+STRATÉGIES DISPONIBLES
+----------------------
+  ema   EMA Crossover 20/50
+        → Long quand EMA20 passe au-dessus de EMA50
+        → Flat quand EMA20 passe en-dessous
+        → Capture les grandes tendances
+
+  rsi   RSI Mean Reversion
+        → Achat quand RSI < 30 (survendu)
+        → Vente quand RSI > 70 (suracheté)
+        → Adapté aux marchés en range
+
+  macd  MACD Signal Cross
+        → Long quand MACD > ligne signal
+        → Flat sinon
+        → Bon pour les marchés tendanciels
+
+MÉTRIQUES DU BACKTEST
+---------------------
+  Rendement   : performance totale de la stratégie
+  Buy & Hold  : performance du simple achat/conservation
+  Sharpe      : rendement ajusté au risque (> 1 = bon, > 2 = excellent)
+  Max DD      : perte maximale depuis un pic (drawdown)
+  Trades      : nombre d'allers-retours
+  Win Rate    : % de jours/positions gagnants
+
+
+====================================================
+  6. ALERTES
+====================================================
+
+  alert AAPL price_above 200
+      → Notifié quand AAPL dépasse 200$
+
+  alert AAPL price_below 150
+      → Notifié quand AAPL passe sous 150$
+
+  alert NVDA rsi_below 30
+      → Notifié quand le RSI de NVDA passe sous 30
+
+  alert BTC-USD rsi_above 75
+      → Notifié quand le RSI BTC dépasse 75
+
+  alert TSLA macd_bull
+      → Notifié lors du prochain MACD bullish crossover
+
+  alert META macd_bear
+      → Notifié lors du prochain MACD bearish crossover
+
+  alerts
+      → Liste de toutes les alertes actives avec leur ID
+
+  check
+      → Vérifie toutes les alertes contre les prix/indicateurs actuels
+        Les alertes déclenchées apparaissent en rouge
+
+  delalert a1b2c3d4
+      → Supprimer une alerte par son ID
+
+
+====================================================
+  7. NEWS & SENTIMENT
+====================================================
+
+  news AAPL
+  news NVDA 10
+      → Dernières news avec score de sentiment (▲/▼/—)
+      → Utilise Yahoo Finance (gratuit, pas de clé requise)
+      → Utilise Finnhub si la clé API est configurée (meilleur)
+
+  sentiment AAPL
+      → Score de sentiment global sur les 20 dernières news
+        Bullish / Bearish / Neutre + stats détaillées
+
+  SANS CLÉ API : sentiment basé sur mots-clés dans les titres
+  AVEC FINNHUB : score professionnel + buzz score + stats hebdo
+
+
+====================================================
+  8. BROKER & TRADING RÉEL
+====================================================
+
+CONNEXION
+---------
+  connect paper
+      → Mode simulation local (AUCUN argent réel, recommandé pour débuter)
+        Balance virtuelle de 10 000$, tout est stocké localement
+
+  connect mt5 12345678 MonMotDePasse MonBroker-Server
+      → Connexion MetaTrader 5 (broker forex/CFD/gold)
+        MT5 doit être installé et lancé sur le PC
+        Fonctionne avec TOUS les brokers MT5 (IC Markets, Pepperstone, etc.)
+
+  connect alpaca API_KEY SECRET_KEY
+      → Alpaca (actions US + crypto, paper trading par défaut)
+        Créer un compte sur alpaca.markets (gratuit, paper trading inclus)
+        Ajouter "live" à la fin pour le trading réel
+
+  disconnect
+      → Déconnecter le broker actif
+
+
+COMPTE & POSITIONS
+------------------
+  account
+      → Balance, équité, marge libre, P&L flottant, levier
+
+  positions
+      → Toutes les positions ouvertes avec :
+          Ticket, symbole, direction, volume
+          Prix d'entrée, prix actuel
+          SL actuel, TP actuel
+          P&L flottant en $
+
+  orders
+      → Ordres en attente (limits, stops)
+
+  tradehistory
+  tradehistory 50
+      → Historique des trades fermés avec P&L
+
+
+PASSER UN ORDRE
+---------------
+  Syntaxe: trade <SYMBOLE> <buy|sell> <volume> [entry=X] [sl=X] [tp=X]
+
+  trade XAUUSD buy 0.1 sl=1960 tp=1985
+      → Achat or au marché, 0.1 lot, SL 1960, TP 1985
+
+  trade XAUUSD buy 0.1 entry=1970.50 sl=1960 tp=1985
+      → Ordre limite à 1970.50 (ou stop si au-dessus du prix)
+
+  trade AAPL buy 10 sl=175 tp=195
+      → Achat 10 actions Apple
+
+PLUSIEURS TP (partials)
+-----------------------
+  trade XAUUSD buy 0.3 sl=1960 tp=1985,1995,2005
+      → Place 3 ordres de 0.1 lot chacun avec des TP différents :
+          0.1 lot → TP 1985 (1er objectif)
+          0.1 lot → TP 1995 (2e objectif)
+          0.1 lot → TP 2005 (3e objectif)
+      → Le SL s'applique aux 3 ordres
+
+  trade EURUSD sell 0.6 entry=1.0850 sl=1.0920 tp=1.0780,1.0720,1.0650
+      → 3 partials sur un short EUR/USD avec entrée limite
+
+
+MODIFIER / CLÔTURER
+-------------------
+  modify 12345 sl=1965
+      → Déplacer le SL de la position 12345 à 1965 (breakeven, trailing...)
+
+  modify 12345 tp=1990
+      → Modifier le TP uniquement
+
+  modify 12345 sl=1965 tp=1990
+      → Modifier SL et TP en même temps
+
+  close 12345
+      → Clôturer la position avec ce ticket
+
+  close XAUUSD
+      → Clôturer TOUTES les positions XAUUSD
+
+  close all
+      → Clôturer TOUTES les positions ouvertes
+
+
+AUTO TRADING (signal-based)
+---------------------------
+  auto XAUUSD 0.1
+      → Démarre l'auto trading sur XAUUSD avec 0.1 lot
+        Vérifie le signal toutes les 15 minutes
+        BUY automatique si score signal ≥ 3
+        CLOSE automatique si score signal ≤ -3
+        SL auto = 1.5× ATR(14)
+        TP auto = 2.5× ATR(14)
+
+  auto AAPL 5 interval_min=30
+      → 5 actions, vérification toutes les 30 minutes
+
+  auto NVDA 2 score_buy=4 score_sell=-4
+      → Seuils plus stricts (score ≥ 4 pour acheter)
+
+  autostatus
+      → Voir tous les jobs auto trading actifs
+
+  autooff XAUUSD
+      → Arrêter l'auto trading sur XAUUSD
+
+  autooff
+      → Arrêter TOUT l'auto trading
+
+LOGIQUE AUTO TRADING
+--------------------
+  Score calculé par l'analyse technique (RSI, MACD, EMA, BB, Stoch)
+  Si score ≥ seuil BUY  et aucune position ouverte → ACHAT
+  Si score ≤ seuil CLOSE et position ouverte       → CLÔTURE
+  Notification dans le terminal à chaque action
+  Données de marché via yfinance (toutes les 15 min)
+
+SYMBOLES MT5 ↔ yfinance
+------------------------
+  XAUUSD (MT5)  →  GC=F    (Gold Futures yfinance)
+  BTCUSD (MT5)  →  BTC-USD
+  EURUSD (MT5)  →  EURUSD=X
+  GBPUSD (MT5)  →  GBPUSD=X
+  Note: analyze/signal utilisent les symboles yfinance (GC=F pour l'or)
+        trade/close utilisent les symboles broker (XAUUSD pour MT5)
+
+WORKFLOW GOLD TYPIQUE
+---------------------
+  1. analyze GC=F 1y         → analyse technique or
+  2. sentiment GC=F           → sentiment news
+  3. connect mt5 ... / connect paper
+  4. account                  → vérifier balance et marge
+  5. trade XAUUSD buy 0.1 entry=1970 sl=1960 tp=1985,1995,2005
+  6. positions                → surveiller P&L
+  7. modify 12345 sl=1975     → monter SL au breakeven quand TP1 touché
+  8. close 12345              → clôturer manuellement si besoin
+
+
+====================================================
+  10. CONFIGURATION (clés API)
+====================================================
+
+  setup
+      → Guide de configuration avec liens pour créer les comptes
+
+  config set FINNHUB_API_KEY ta_clé_ici
+      → Sauvegarder la clé Finnhub (chiffrée avec AES-128)
+
+  config set NEWS_API_KEY ta_clé_ici
+      → Sauvegarder la clé NewsAPI
+
+  config list
+      → Voir les clés configurées
+
+  config delete FINNHUB_API_KEY
+      → Supprimer une clé
+
+  Les clés sont stockées chiffrées dans : ~/.jarvis/config.enc
+  Elles ne sont JAMAIS en clair sur le disque.
+
+  Clés optionnelles (tout fonctionne sans) :
+    Finnhub  → https://finnhub.io     (gratuit, 60 req/min)
+    NewsAPI  → https://newsapi.org    (gratuit, 100 req/jour)
+
+
+====================================================
+  9. DIVERS
+====================================================
+
+  clear   → Vider le terminal
+  help    → Liste complète des commandes
+  help backtest  → Aide sur une commande spécifique
+  exit    → Quitter
+
+
+====================================================
+  WORKFLOWS TYPIQUES
+====================================================
+
+--- TROUVER UNE OPPORTUNITÉ D'ACHAT ---
+  1. screen oversold          → actifs avec RSI < 30
+  2. analyze NVDA             → analyse complète du candidat
+  3. news NVDA                → contexte news récent
+  4. backtest NVDA 2y rsi     → vérifie si la strat RSI fonctionne
+  5. add NVDA 5 430.00        → enregistrer la position
+
+--- SURVEILLER SON PORTFOLIO ---
+  1. portfolio                → vue d'ensemble P&L
+  2. signal AAPL MSFT NVDA   → signaux rapides de ses positions
+  3. check                    → vérifier si des alertes se déclenchent
+
+--- ANALYSER UN MARCHÉ ---
+  1. screen all               → photo du marché complet
+  2. compare SPY QQQ          → S&P500 vs Nasdaq
+  3. analyze SPY              → état technique de l'indice
+
+--- AVANT D'OUVRIR UNE POSITION ---
+  1. analyze TICKER           → analyse technique complète
+  2. sentiment TICKER         → sentiment du marché
+  3. history TICKER 1y        → voir le comportement historique
+  4. alert TICKER price_below STOP  → poser son stop-loss en alerte
+
+
+====================================================
+  SÉCURITÉ DES DONNÉES
+====================================================
+
+  - Aucune donnée personnelle envoyée à l'extérieur
+  - Clés API chiffrées localement (Fernet / AES-128)
+  - Portfolio et alertes stockés en JSON local (E:/Jarvis/data/)
+  - yfinance utilise Yahoo Finance (lecture seule, pas de compte)
+  - Aucun ordre réel ne peut être passé (lecture seule)
+
+====================================================

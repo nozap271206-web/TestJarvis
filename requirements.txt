@@ -1,0 +1,12 @@
+yfinance>=1.0.0
+ta>=0.11.0
+rich>=15.0.0
+questionary>=2.0.0
+cryptography>=42.0.0
+finnhub-python>=2.4.0
+newsapi-python>=0.2.7
+pandas>=2.0.0
+numpy>=1.24.0
+requests>=2.31.0
+alpaca-py>=0.8.0
+MetaTrader5>=5.0.0; sys_platform == "win32"
